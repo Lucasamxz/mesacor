@@ -21,6 +21,8 @@ const VALID_CATEGORIES = [
   'porcoes',
   'combos',
   'bebidas',
+  'massas',
+  'sopas',
 ];
 
 const DEFAULT_TAGS = [
@@ -80,12 +82,12 @@ export function subscribeToProducts(onData, onError = console.error) {
   return onSnapshot(
     collection(db, PRODUCTS_COLLECTION),
     (snapshot) => {
-      const products = mapSnapshot(snapshot).sort((a, b) => {
-        const orderA = Number(a.order ?? 0);
-        const orderB = Number(b.order ?? 0);
-
-        return orderA - orderB;
-      });
+      const products = mapSnapshot(snapshot).sort((a, b) =>
+        String(a.name ?? '').localeCompare(
+          String(b.name ?? ''),
+          'pt-BR'
+        )
+      );
 
       onData(products);
     },

@@ -7,6 +7,7 @@ import { CartProvider, useCart } from './context/CartContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { Hero } from './components/sections/Hero';
+import { BurgerScrollExperience } from './components/animation/BurgerScrollExperience';
 import { CategorySection } from './components/sections/CategorySection';
 import { FeaturedSection } from './components/sections/FeaturedSection';
 import { LaunchSection } from './components/sections/LaunchSection';
@@ -51,31 +52,52 @@ function MainContent() {
       <Header onOpenCart={() => setIsCartOpen(true)} />
 
       <main>
-        <Hero />
+  <BurgerScrollExperience>
+    <Hero />
 
-        <CategorySection
-          onSelectCategory={(category) => setActiveCategory(category)}
-        />
+    <CategorySection
+      onSelectCategory={(category) =>
+        setActiveCategory(category)
+      }
+    />
 
-        <FeaturedSection
-          onAddToCart={handleAddToCart}
-          onOpenDetail={(product) => setSelectedProduct(product)}
-        />
+    <FeaturedSection
+      onAddToCart={handleAddToCart}
+      onOpenDetail={(product) =>
+        setSelectedProduct(product)
+      }
+    />
 
-        <LaunchSection onAddToCart={handleAddToCart} />
+    <MenuSection
+      activeCategory={activeCategory}
+      onSelectCategory={(category) =>
+        setActiveCategory(category)
+      }
+      onAddToCart={handleAddToCart}
+      onOpenDetail={(product) =>
+        setSelectedProduct(product)
+      }
+    />
 
-        <MenuSection
+  </BurgerScrollExperience>
+
+  <ShareCombosSection
+    onAddToCart={handleAddToCart}
+  />
+
+  <AboutSection />
+  <InstagramSection />
+</main>
           activeCategory={activeCategory}
           onSelectCategory={(category) => setActiveCategory(category)}
           onAddToCart={handleAddToCart}
           onOpenDetail={(product) => setSelectedProduct(product)}
-        />
+
 
         <ShareCombosSection onAddToCart={handleAddToCart} />
 
         <AboutSection />
         <InstagramSection />
-      </main>
 
       <Footer />
 

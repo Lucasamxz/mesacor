@@ -43,6 +43,14 @@ const CATEGORIES = [
     id: 'bebidas',
     name: 'Bebidas',
   },
+  {
+    id: 'massas',
+    name: 'Massas',
+  },
+  {
+    id: 'sopas',
+    name: 'Sopas',
+  },
 ];
 
 function createInitialForm(product) {

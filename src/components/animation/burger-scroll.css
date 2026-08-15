@@ -1,0 +1,125 @@
+.burger-experience {
+  position: relative;
+  isolation: isolate;
+  background: #090909;
+}
+
+.burger-visual {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.burger-content {
+  position: relative;
+  z-index: 2;
+  margin-top: -100vh;
+  margin-top: -100svh;
+}
+
+.burger-content > section {
+  position: relative;
+  background-color: rgba(9, 9, 9, 0.58) !important;
+}
+
+.burger-content > section:first-child {
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: rgba(9, 9, 9, 0.2) !important;
+}
+
+.burger-content > #inicio > div.absolute.inset-0 {
+  opacity: 0.28;
+}
+
+.burger-glow {
+  position: absolute;
+  top: 48%;
+  left: 72%;
+  width: min(58vw, 780px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(245, 158, 11, 0.18),
+    rgba(245, 158, 11, 0.055) 46%,
+    transparent 72%
+  );
+  transform: translate(-50%, -50%);
+}
+
+.burger-stage {
+  position: absolute;
+  top: 51%;
+  left: 72%;
+  width: min(52vw, 720px);
+  height: 620px;
+  transform: translate(-50%, -50%);
+  opacity: 0.94;
+}
+
+.burger-piece {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: var(--burger-piece-width);
+  height: auto;
+  max-width: none;
+  user-select: none;
+  will-change: transform;
+  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.52));
+  backface-visibility: hidden;
+}
+
+.burger-floor-shadow {
+  position: absolute;
+  top: calc(51% + 245px);
+  left: 72%;
+  width: min(36vw, 480px);
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  filter: blur(18px);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 767px) {
+  .burger-stage {
+    top: 54%;
+    left: 50%;
+    width: 94vw;
+    height: 520px;
+    opacity: 0.7;
+  }
+
+  .burger-glow {
+    top: 53%;
+    left: 50%;
+    width: 115vw;
+  }
+
+  .burger-floor-shadow {
+    top: calc(54% + 175px);
+    left: 50%;
+    width: 70vw;
+  }
+
+  .burger-content > section {
+    background-color: rgba(9, 9, 9, 0.66) !important;
+  }
+
+  .burger-content > section:first-child {
+    background-color: rgba(9, 9, 9, 0.34) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger-piece {
+    will-change: auto;
+  }
+}

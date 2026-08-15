@@ -5,14 +5,7 @@ import { SITE_CONFIG } from '../../config/siteConfig';
 export function Hero() {
   return (
     <section id="inicio" className="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-16">
-      <div className="absolute inset-0 z-0">
-        <img
-          src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1920&q=80"
-          alt="Hambúrguer Artesanal Mesa Cor"
-          className="w-full h-full object-cover object-center filter brightness-[0.45] hero-img-animate"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-brandDark via-brandDark/60 to-transparent"></div>
-      </div>
+    <div className="absolute inset-0 z-0 bg-gradient-to-t from-brandDark/40 via-black/20 to-transparent" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div className="inline-flex items-center gap-2 bg-brandGold/10 border border-brandGold/30 text-brandGold px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-sm">

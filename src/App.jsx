@@ -7,14 +7,11 @@ import { CartProvider, useCart } from './context/CartContext';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { Hero } from './components/sections/Hero';
-import { BurgerScrollExperience } from './components/animation/BurgerScrollExperience';
 import { CategorySection } from './components/sections/CategorySection';
 import { FeaturedSection } from './components/sections/FeaturedSection';
-import { LaunchSection } from './components/sections/LaunchSection';
 import { MenuSection } from './components/sections/MenuSection';
 import { ShareCombosSection } from './components/sections/ShareCombosSection';
-import { AboutSection } from './components/sections/AboutSection';
-import { InstagramSection } from './components/sections/InstagramSection';
+import { AboutSection } from './components/sections/AboutSection';       
 import { CartDrawer } from './components/cart/CartDrawer';
 import { ProductModal } from './components/modals/ProductModal';
 import { CheckoutModal } from './components/modals/CheckoutModal';
@@ -49,57 +46,41 @@ function MainContent() {
 
   return (
     <>
-      <Header onOpenCart={() => setIsCartOpen(true)} />
+    <Header onOpenCart={() => setIsCartOpen(true)} />
 
-      <main>
-  <BurgerScrollExperience>
-    <Hero />
+<main>
+  <Hero />
 
-    <CategorySection
-      onSelectCategory={(category) =>
-        setActiveCategory(category)
-      }
-    />
-
-    <FeaturedSection
-      onAddToCart={handleAddToCart}
-      onOpenDetail={(product) =>
-        setSelectedProduct(product)
-      }
-    />
-
-    <MenuSection
-      activeCategory={activeCategory}
-      onSelectCategory={(category) =>
-        setActiveCategory(category)
-      }
-      onAddToCart={handleAddToCart}
-      onOpenDetail={(product) =>
-        setSelectedProduct(product)
-      }
-    />
-
-  </BurgerScrollExperience>
-
-  <ShareCombosSection
-    onAddToCart={handleAddToCart}
+  <CategorySection
+    onSelectCategory={(category) =>
+      setActiveCategory(category)
+    }
   />
 
-  <AboutSection />
-  <InstagramSection />
+  <FeaturedSection
+    onAddToCart={handleAddToCart}
+    onOpenDetail={(product) =>
+      setSelectedProduct(product)
+    }
+  />
+
+  <MenuSection
+    activeCategory={activeCategory}
+    onSelectCategory={(category) =>
+      setActiveCategory(category)
+    }
+    onAddToCart={handleAddToCart}
+    onOpenDetail={(product) =>
+      setSelectedProduct(product)
+    }
+  />
+
+  <ShareCombosSection onAddToCart={handleAddToCart} />
+
+<AboutSection />
 </main>
-          activeCategory={activeCategory}
-          onSelectCategory={(category) => setActiveCategory(category)}
-          onAddToCart={handleAddToCart}
-          onOpenDetail={(product) => setSelectedProduct(product)}
 
-
-        <ShareCombosSection onAddToCart={handleAddToCart} />
-
-        <AboutSection />
-        <InstagramSection />
-
-      <Footer />
+<Footer />
 
       <CartDrawer
         isOpen={isCartOpen}

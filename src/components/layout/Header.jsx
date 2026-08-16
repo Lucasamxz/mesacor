@@ -45,7 +45,6 @@ export function Header({ onOpenCart }) {
           <a href="#cardapio" className="text-gray-300 hover:text-brandGold transition-colors">Cardápio</a>
           <a href="#destaques" className="text-gray-300 hover:text-brandGold transition-colors">Queridinhos</a>
           <a href="#sobre" className="text-gray-300 hover:text-brandGold transition-colors">Sobre</a>
-          <a href="#instagram" className="text-gray-300 hover:text-brandGold transition-colors">Instagram</a>
         </nav>
 
         {/* Ações Header */}
@@ -93,7 +92,6 @@ export function Header({ onOpenCart }) {
           <a href="#cardapio" onClick={closeMobileMenu} className="block text-gray-300 hover:text-brandGold font-semibold py-1">Cardápio</a>
           <a href="#destaques" onClick={closeMobileMenu} className="block text-gray-300 hover:text-brandGold font-semibold py-1">Queridinhos</a>
           <a href="#sobre" onClick={closeMobileMenu} className="block text-gray-300 hover:text-brandGold font-semibold py-1">Sobre</a>
-          <a href="#instagram" onClick={closeMobileMenu} className="block text-gray-300 hover:text-brandGold font-semibold py-1">Instagram</a>
           <a href="#cardapio" onClick={closeMobileMenu} className="w-full mt-3 bg-brandGold text-brandDark font-bold py-3 rounded-xl flex items-center justify-center gap-2">
             <span>PEDIR AGORA</span>
           </a>
